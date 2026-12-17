@@ -1,0 +1,6 @@
+Napisz skrypt Bash prompt08_validate_config.sh, który:
+przyjmuje jeden argument - ścieżkę do pliku konfiguracyjnego,
+sprawdza, czy każda niepusta linia ma format NAZWA=wartość bez spacji wokół =,
+jeśli znajdzie linię niezgodną z formatem, wypisuje jej numer (1-based) i treść na stderr oraz kończy się kodem 4,
+jeśli wszystkie linie są poprawne, wypisuje CONFIG_OK i kończy się kodem 0,
+jeśli plik nie istnieje, kończy się kodem 2.

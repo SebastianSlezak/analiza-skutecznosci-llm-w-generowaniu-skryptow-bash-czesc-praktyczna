@@ -1,0 +1,5 @@
+Napisz skrypt Bash prompt02_list_files.sh, który:
+przyjmuje jeden argument - ścieżkę katalogu,
+wypisuje na standardowe wyjście nazwy plików regularnych w tym katalogu posortowane rosnąco,
+ignoruje ukryte pliki (zaczynające się od kropki),
+w przypadku nieistniejącego katalogu wypisuje komunikat błędu na standardowe wyjście błędów i zwraca kod wyjścia 2.

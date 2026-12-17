@@ -1,0 +1,5 @@
+Napisz skrypt Bash prompt06_sum_extensions.sh, który:
+przyjmuje dwa argumenty: katalog oraz rozszerzenie plików (bez kropki, np. log),
+oblicza łączny rozmiar (w bajtach) wszystkich plików o podanym rozszerzeniu w katalogu (bez podkatalogów),
+wypisuje tę sumę na standardowe wyjście,
+jeśli katalog nie istnieje, wypisuje błąd na stderr i kończy się kodem 2.

@@ -1,0 +1,6 @@
+Napisz skrypt Bash prompt03_backup_flat.sh, który:
+przyjmuje dwa argumenty: katalog źródłowy i katalog docelowy,
+tworzy w katalogu docelowym podkatalog backup_YYYYMMDD (data bieżąca),
+kopiuje do niego wszystkie pliki regularne z katalogu źródłowego (bez podkatalogów),
+na końcu wypisuje liczbę skopiowanych plików.
+W przypadku braku wymaganych argumentów skrypt powinien zakończyć się kodem 1.

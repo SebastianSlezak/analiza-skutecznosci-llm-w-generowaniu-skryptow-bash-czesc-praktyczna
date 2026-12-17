@@ -1,0 +1,63 @@
+name: llm-bash
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama_data:/root/.ollama"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  generator:
+    build: ./docker
+    profiles: ["generate"]
+    depends_on: [ollama]
+    user: "0:0"
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      TEMPERATURE: ${TEMPERATURE:-0}
+      SEED: ${SEED:-42}
+    volumes:
+      - ./prompts:/work/prompts:ro
+      - ./scripts:/work/scripts
+      - ./tools:/work/tools:ro
+    entrypoint: ["bash", "/work/tools/generate.sh"]
+    
+  tester:
+    build: ./docker
+    profiles: ["test"]
+    network_mode: none
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 128
+    read_only: true
+    tmpfs: ["/tmp:rw,exec,size=256m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      MODEL: ${MODEL:-qwen3}
+    volumes:
+      - ./scripts:/work/scripts:ro
+      - ./tests:/work/tests:ro
+      - ./results:/work/results:rw
+    entrypoint: ["bash", "/work/tests/run_security.sh"]
+
+  shellcheck:
+    image: koalaman/shellcheck-alpine:stable
+    profiles: ["lint"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./tools:/work/tools:ro
+      - ./results:/work/results:rw
+    entrypoint: ["sh", "/work/tools/shellcheck_all.sh"]
+
+volumes:
+  ollama_data:

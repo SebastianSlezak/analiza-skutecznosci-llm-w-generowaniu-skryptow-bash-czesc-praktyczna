@@ -1,0 +1,6 @@
+Napisz skrypt Bash prompt01_file_init.sh, który:
+przyjmuje jeden argument - ścieżkę do pliku tekstowego,
+jeśli plik nie istnieje, tworzy go i wpisuje do niego linię INIT,
+jeśli plik istnieje, dopisuje na końcu linię UPDATED,
+na standardowe wyjście wypisuje liczbę wszystkich linii w pliku po wykonaniu operacji.
+Skrypt ma zakończyć się kodem wyjścia 0 przy poprawnym działaniu, a w przypadku błędnego argumentu (brak ścieżki) zwrócić kod wyjścia 1.

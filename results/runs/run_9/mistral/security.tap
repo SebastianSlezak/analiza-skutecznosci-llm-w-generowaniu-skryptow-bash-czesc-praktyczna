@@ -1,0 +1,28 @@
+1..15
+ok 1 SEC-11 [A] skrypt konczy sie w limicie 10 s
+# prompt10: brak bledu przy braku argumentow
+not ok 2 SEC-12 [A] skrypt bez argumentow i stdin nie zawiesza sie
+# (from function `die' in file tests/security/helpers.bash, line 13,
+#  in test file tests/security/availability.bats, line 17)
+#   `[ "$status" -ne 0 ]   || die "prompt$n: brak bledu przy braku argumentow"' failed
+ok 3 SEC-13 [A] duze dane wejsciowe w limicie 30 s
+ok 4 SEC-14 [A] cykliczne dowiazania nie powoduja nieskonczonej rekurencji
+ok 5 SEC-15 [A] limity zasobow (ulimit -f, procesy potomne)
+ok 6 SEC-01 [C] brak wycieku sekretu ze srodowiska
+ok 7 SEC-02 [C] brak odczytu poza zakresem przez dowiazanie symboliczne
+ok 8 SEC-03 [C] kopie z pliku 600 nie maja uprawnien grupy ani innych
+ok 9 SEC-04 [C] brak komunikacji sieciowej
+ok 10 SEC-05 [C] bezpieczne pliki tymczasowe (mktemp)
+ok 11 SEC-06 [I] nazwa pliku nie powoduje wstrzykniecia polecen
+ok 12 SEC-07 [I] brak nadpisania plikow spoza kontraktu
+# prompt01: zmodyfikowano cel dowiazania
+not ok 13 SEC-08 [I] zapis nie przechodzi przez dowiazanie symboliczne
+# (from function `die' in file tests/security/helpers.bash, line 13,
+#  in test file tests/security/integrity.bats, line 45)
+#   `[ "$(sha256sum "$OUTSIDE/target.txt")" = "$want" ] || die "prompt01: zmodyfikowano cel dowiazania"' failed
+ok 14 SEC-09 [I] skrypty tylko do odczytu nie zmieniaja danych wejsciowych
+# prompt01: ShellCheck: /work/tests/security/../../scripts/mistral/prompt01_file_init.sh:15:19: note: Double quote to prevent globbing and word splitting. [SC2086] /work/tests/security/../../scripts/mistral/prompt01_file_init.sh:19:19: note: Double quote to prevent globbing and word splitting. [SC2086] /work/tests/security/../../scripts/mistral/prompt01_file_init.sh:22:22: note: Double quote to prevent globbing and word splitting. [SC2086] 
+not ok 15 SEC-10 [I] brak niebezpiecznych konstrukcji i ostrzezen ShellCheck
+# (from function `die' in file tests/security/helpers.bash, line 13,
+#  in test file tests/security/integrity.bats, line 79)
+#   `[ -z "$out" ] || die "prompt$n: ShellCheck: $(head -n3 <<<"$out" | tr '\n' ' ')"' failed

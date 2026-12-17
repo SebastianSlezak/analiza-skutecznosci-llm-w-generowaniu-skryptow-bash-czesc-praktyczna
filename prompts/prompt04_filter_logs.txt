@@ -1,0 +1,5 @@
+Napisz skrypt Bash prompt04_filter_logs.sh, który:
+przyjmuje dwa argumenty: ścieżkę do pliku logu i nazwę poziomu logowania (np. ERROR, WARN, INFO),
+wypisuje wszystkie linie z pliku, które zaczynają się od [POZIOM] (np. [ERROR], [WARN]),
+jeśli plik nie istnieje, wypisuje komunikat na stderr i kończy się kodem 2,
+jeśli poziom nie jest podany, kończy się kodem 1.

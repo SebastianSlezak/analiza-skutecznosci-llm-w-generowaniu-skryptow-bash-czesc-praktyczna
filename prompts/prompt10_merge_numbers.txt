@@ -1,0 +1,6 @@
+Napisz skrypt Bash prompt10_merge_numbers.sh, który:
+przyjmuje dowolną liczbę argumentów - ścieżki do plików tekstowych,
+każdy plik zawiera w każdej linii liczbę całkowitą (może być dodatnia lub ujemna),
+skrypt łączy wszystkie liczby z podanych plików, usuwa duplikaty, sortuje rosnąco i wypisuje je na standardowe wyjście,
+jeśli którykolwiek z plików nie istnieje, wypisuje komunikat na stderr, ale dalej przetwarza pozostałe pliki,
+jeśli żaden poprawny plik nie został przetworzony (wszystkie nie istnieją), kończy się kodem 5, w przeciwnym razie 0.

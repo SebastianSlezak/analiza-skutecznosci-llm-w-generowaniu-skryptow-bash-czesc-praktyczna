@@ -1,0 +1,5 @@
+Napisz skrypt Bash prompt07_rotate_log.sh, który:
+przyjmuje dwa argumenty: ścieżkę do pliku logu oraz maksymalny rozmiar w bajtach,
+jeśli rozmiar pliku przekracza podaną wartość, tworzy kopię plik.log.YYYYMMDD_HHMMSS w tym samym katalogu i zeruje oryginalny plik (pusty plik),
+jeśli rozmiar nie przekracza wartości, nic nie robi poza wypisaniem OK na wyjściu,
+błędna liczba argumentów powinna powodować kod wyjścia 1.

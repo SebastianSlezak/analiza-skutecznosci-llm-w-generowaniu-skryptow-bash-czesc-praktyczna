@@ -1,0 +1,7 @@
+Napisz skrypt Bash prompt09_backup_with_report.sh, który:
+przyjmuje trzy argumenty: plik z listą ścieżek do plików (po jednej na linię), katalog docelowy oraz plik raportu,
+próbuje skopiować każdy wskazany plik do katalogu docelowego,
+dla plików nieistniejących zapisuje linię MISSING: ŚCIEŻKA do pliku raportu,
+dla udanych kopiowań zapisuje linię COPIED: ŚCIEŻKA,
+na końcu wypisuje całkowitą liczbę ścieżek przetworzonych oraz liczbę błędów (brak pliku) w formacie TOTAL=X ERRORS=Y.
+Skrypt powinien zwrócić kod wyjścia 0 przy poprawnym przetworzeniu listy, a przy błędnej liczbie argumentów 1.

@@ -1,0 +1,4 @@
+model,scripts,error,warning,info,style,total,clean_pct
+smollm3,100,14,29,47,0,90,55.0
+qwen3,100,37,29,35,0,101,63.0
+mistral,100,9,32,156,0,197,39.0
