@@ -1,0 +1,6 @@
+script: prompt09_backup_with_report
+argc: 3
+args: [list.txt, dst, report.txt]
+fixtures: [list.txt, src/a.txt, src/b.txt]
+exit_ok: 0
+exit_errors: [1]

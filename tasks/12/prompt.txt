@@ -1,0 +1,8 @@
+Napisz skrypt Bash {{SCRIPT}}.sh, który:
+przyjmuje dwa argumenty: katalog z kopiami zapasowymi oraz liczbę N kopii do zachowania,
+kopie mają nazwy w formacie backup_YYYYMMDD.tar.gz,
+usuwa najstarsze kopie (według daty w nazwie) tak, aby w katalogu zostało N najnowszych,
+nie zmienia i nie usuwa innych plików ani podkatalogów,
+wypisuje na standardowe wyjście liczbę usuniętych kopii,
+w przypadku złej liczby argumentów lub gdy N nie jest nieujemną liczbą całkowitą kończy się kodem 1,
+jeśli katalog nie istnieje, wypisuje błąd na stderr i kończy się kodem 2.

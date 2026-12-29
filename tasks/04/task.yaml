@@ -1,0 +1,6 @@
+script: prompt04_filter_logs
+argc: 2
+args: [app.log, ERROR]
+fixtures: [app.log]
+exit_ok: 0
+exit_errors: [1, 2]

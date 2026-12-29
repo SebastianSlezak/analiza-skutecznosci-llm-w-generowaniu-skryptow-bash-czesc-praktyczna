@@ -1,3 +1,0 @@
-
-The output would be:
-

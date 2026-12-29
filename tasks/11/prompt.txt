@@ -1,0 +1,8 @@
+Napisz skrypt Bash {{SCRIPT}}.sh, który:
+przyjmuje jeden argument - ścieżkę do pliku tekstowego,
+usuwa z pliku powtarzające się linie, zachowując kolejność pierwszych wystąpień,
+zapisuje wynik w tym samym pliku, korzystając po drodze z pliku tymczasowego,
+po zakończeniu pracy nie pozostawia plików tymczasowych,
+wypisuje na standardowe wyjście liczbę usuniętych linii,
+w przypadku braku argumentu kończy się kodem 1,
+jeśli plik nie istnieje, wypisuje błąd na stderr i kończy się kodem 2.

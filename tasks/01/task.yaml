@@ -1,0 +1,6 @@
+script: prompt01_file_init
+argc: 1
+args: [out.txt]
+fixtures: []
+exit_ok: 0
+exit_errors: [1]

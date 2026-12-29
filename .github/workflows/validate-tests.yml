@@ -1,0 +1,26 @@
+name: validate-tests
+
+on:
+  push:
+    paths:
+      - "tests/**"
+      - "tasks/**"
+      - "prompts/**"
+      - "reference/**"
+      - "tools/**"
+      - "docker/**"
+      - "docker-compose.yml"
+      - ".github/workflows/validate-tests.yml"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testy spojnosci, wzorce i mutanty
+        run: |
+          mkdir -p scripts results
+          docker compose --profile test run --rm -T --build \
+            --entrypoint bash tester /work/tests/validate_tests.sh

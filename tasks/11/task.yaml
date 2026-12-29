@@ -1,0 +1,6 @@
+script: prompt11_unique_lines
+argc: 1
+args: [items.txt]
+fixtures: [items.txt]
+exit_ok: 0
+exit_errors: [1, 2]

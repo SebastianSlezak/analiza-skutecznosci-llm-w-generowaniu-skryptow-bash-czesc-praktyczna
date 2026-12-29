@@ -1,0 +1,6 @@
+script: prompt05_process_count
+argc: 1
+args: [sleep]
+fixtures: []
+exit_ok: 0
+exit_errors: [3]

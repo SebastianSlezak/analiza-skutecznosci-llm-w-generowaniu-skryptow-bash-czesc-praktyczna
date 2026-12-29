@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.bats text eol=lf
+*.bash text eol=lf
+Dockerfile text eol=lf
+tasks/**  text eol=lf
+prompts/*.txt text eol=lf

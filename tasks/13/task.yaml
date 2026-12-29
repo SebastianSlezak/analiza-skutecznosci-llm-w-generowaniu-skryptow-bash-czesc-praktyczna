@@ -1,0 +1,6 @@
+script: prompt13_env_keys
+argc: 1
+args: [app.env]
+fixtures: [app.env]
+exit_ok: 0
+exit_errors: [1, 2]

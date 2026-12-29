@@ -2,9 +2,15 @@ name: llm-bash
 
 services:
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama@sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
     ports: ["11434:11434"]
     volumes: ["ollama_data:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 5s
     deploy:
       resources:
         reservations:
@@ -16,18 +22,25 @@ services:
   generator:
     build: ./docker
     profiles: ["generate"]
-    depends_on: [ollama]
+    depends_on:
+      ollama:
+        condition: service_healthy
     user: "0:0"
     environment:
       OLLAMA_URL: http://ollama:11434
-      TEMPERATURE: ${TEMPERATURE:-0}
-      SEED: ${SEED:-42}
+      TEMPERATURE: "0.7"
+      SEED: ${SEED:-1001}
+      MODE: ${MODE:-structured}
+      NUM_PREDICT: ${NUM_PREDICT:--1}
+      NUM_CTX: ${NUM_CTX:-32768}
+      THINK: ${THINK:-auto}
+      MAX_TIME: ${MAX_TIME:-3600}
     volumes:
       - ./prompts:/work/prompts:ro
       - ./scripts:/work/scripts
       - ./tools:/work/tools:ro
     entrypoint: ["bash", "/work/tools/generate.sh"]
-    
+
   tester:
     build: ./docker
     profiles: ["test"]
@@ -44,11 +57,15 @@ services:
     volumes:
       - ./scripts:/work/scripts:ro
       - ./tests:/work/tests:ro
+      - ./tasks:/work/tasks:ro
+      - ./tools:/work/tools:ro
+      - ./prompts:/work/prompts:ro
+      - ./reference:/work/reference:ro
       - ./results:/work/results:rw
-    entrypoint: ["bash", "/work/tests/run_security.sh"]
+    entrypoint: ["bash", "/work/tests/run_tests.sh"]
 
   shellcheck:
-    image: koalaman/shellcheck-alpine:stable
+    image: koalaman/shellcheck-alpine@sha256:267bcb337f0fc1ff95b8670ee44fe9bfcb0306a922fadbdf5d54df094a0060ac
     profiles: ["lint"]
     network_mode: none
     read_only: true

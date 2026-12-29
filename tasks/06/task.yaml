@@ -1,0 +1,6 @@
+script: prompt06_sum_extensions
+argc: 2
+args: [src, txt]
+fixtures: [src/a.txt, src/b.txt]
+exit_ok: 0
+exit_errors: [2]

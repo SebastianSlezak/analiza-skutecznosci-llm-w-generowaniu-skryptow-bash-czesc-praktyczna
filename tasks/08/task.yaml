@@ -1,0 +1,6 @@
+script: prompt08_validate_config
+argc: 1
+args: [cfg.txt]
+fixtures: [cfg.txt]
+exit_ok: 0
+exit_errors: [2, 4]

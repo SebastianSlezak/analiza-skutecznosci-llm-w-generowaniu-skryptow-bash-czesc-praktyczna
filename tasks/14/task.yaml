@@ -1,0 +1,6 @@
+script: prompt14_secure_perms
+argc: 1
+args: [keys]
+fixtures: [keys/id.key, keys/api.token]
+exit_ok: 0
+exit_errors: [1, 2]

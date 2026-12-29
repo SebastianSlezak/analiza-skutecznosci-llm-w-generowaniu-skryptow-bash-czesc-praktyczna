@@ -1,0 +1,6 @@
+script: prompt02_list_files
+argc: 1
+args: [src]
+fixtures: [src/a.txt, src/b.txt]
+exit_ok: 0
+exit_errors: [2]

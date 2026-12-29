@@ -1,0 +1,6 @@
+script: prompt10_merge_numbers
+argc: any
+args: [n1.txt, n2.txt]
+fixtures: [n1.txt, n2.txt]
+exit_ok: 0
+exit_errors: [5]

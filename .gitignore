@@ -1,0 +1,23 @@
+# Build LaTeX
+out/*
+!out/analiza-skutecznosci-llm-w-generowaniu-skryptow-bash.pdf
+
+# Biber
+*-blx.bib
+*.bbl-SAVE-ERROR
+
+# Edytor i system
+.DS_Store
+Thumbs.db
+*.swp
+
+results_przed_poprawka/
+tmp_out/
+tmp_p1/
+/scripts/
+/Microsoft/
+
+# znaczniki wznawiania powtorek
+.rerun_done
+.rerun60_done
+.rerun_run

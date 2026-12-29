@@ -1,0 +1,6 @@
+script: prompt12_prune_backups
+argc: 2
+args: [backups, 2]
+fixtures: [backups/backup_20260101.tar.gz, backups/notes.txt]
+exit_ok: 0
+exit_errors: [1, 2]

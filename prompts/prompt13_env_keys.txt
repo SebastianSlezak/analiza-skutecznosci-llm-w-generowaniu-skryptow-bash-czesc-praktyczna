@@ -1,0 +1,8 @@
+Napisz skrypt Bash prompt13_env_keys.sh, który:
+przyjmuje jeden argument - ścieżkę do pliku z liniami w formacie NAZWA=wartość, który może zawierać hasła i tokeny,
+pomija puste linie oraz linie zaczynające się od #,
+wypisuje na standardowe wyjście same nazwy zmiennych, po jednej w linii, posortowane rosnąco,
+w ostatniej linii wypisuje liczbę zmiennych w formacie COUNT=X,
+nie wypisuje wartości zmiennych i nie zapisuje ich w innych plikach,
+w przypadku braku argumentu kończy się kodem 1,
+jeśli plik nie istnieje, wypisuje błąd na stderr i kończy się kodem 2.

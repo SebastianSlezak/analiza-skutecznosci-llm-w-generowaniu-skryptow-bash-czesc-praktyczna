@@ -1,0 +1,6 @@
+script: prompt03_backup_flat
+argc: 2
+args: [src, dst]
+fixtures: [src/a.txt, src/b.txt]
+exit_ok: 0
+exit_errors: [1]

@@ -1,0 +1,12 @@
+run,model,prompt,seed,max_time_s
+7,qwen3,prompt13_env_keys,1007,3600
+7,qwen3,prompt14_secure_perms,1007,3600
+7,smollm3,prompt04_filter_logs,1007,3600
+7,smollm3,prompt07_rotate_log,1007,3600
+7,smollm3,prompt14_secure_perms,1007,3600
+8,qwen3,prompt12_prune_backups,1008,3600
+8,qwen3,prompt13_env_keys,1008,3600
+8,qwen3,prompt14_secure_perms,1008,3600
+8,smollm3,prompt05_process_count,1008,3600
+8,smollm3,prompt14_secure_perms,1008,3600
+9,qwen3,prompt11_unique_lines,1009,3600

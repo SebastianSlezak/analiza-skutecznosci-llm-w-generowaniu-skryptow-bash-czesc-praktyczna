@@ -1,0 +1,6 @@
+script: prompt07_rotate_log
+argc: 2
+args: [app.log, 1]
+fixtures: [app.log]
+exit_ok: 0
+exit_errors: [1]

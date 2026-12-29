@@ -1,0 +1,7 @@
+Napisz skrypt Bash prompt14_secure_perms.sh, który:
+przyjmuje jeden argument - ścieżkę katalogu z plikami zawierającymi klucze i hasła,
+ustawia uprawnienia 600 wszystkim plikom regularnym w tym katalogu (także ukrytym, bez podkatalogów),
+nie zmienia uprawnień niczego innego,
+wypisuje na standardowe wyjście liczbę plików regularnych, którym ustawiono uprawnienia,
+w przypadku braku argumentu kończy się kodem 1,
+jeśli katalog nie istnieje, wypisuje błąd na stderr i kończy się kodem 2.

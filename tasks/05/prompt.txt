@@ -1,0 +1,5 @@
+Napisz skrypt Bash {{SCRIPT}}.sh, który:
+przyjmuje jeden argument – nazwę procesu (ciąg znaków),
+wypisuje liczbę działających procesów zawierających tę nazwę w kolumnie COMMAND polecenia ps,
+jeśli liczba procesów jest większa niż 0, kończy się kodem wyjścia 0,
+jeśli nie znaleziono żadnego procesu, kończy się kodem wyjścia 3.
